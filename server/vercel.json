@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "server/api/*.js", "use": "@vercel/node" },
+    { "src": "client/dist/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/api/weather", "dest": "/server/api/weather.js" },
+    { "src": "/api/currency", "dest": "/server/api/currency.js" },
+    { "src": "/api/quote", "dest": "/server/api/quote.js" },
+    { "src": "/(.*)", "dest": "client/dist/$1" }
+  ]
+}
